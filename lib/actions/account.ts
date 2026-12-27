@@ -52,7 +52,7 @@ export async function forgot(f: FormData) {
     const token = randomBytes(32).toString('hex');
     await q(`insert into resets values($1,$2, now() + interval '1 hour')`, [sha(token), u.id]);
     // No email service is connected yet, so the site owner passes this link on.
-    console.log(`\nPassword reset for ${email}: ${process.env.SITE_URL || 'http://localhost:3000'}/reset?token=${token}\n`);
+    console.log(`\nPassword reset for ${email}: ${process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:3000'}/reset?token=${token}\n`);
   }
   redirect('/forgot?sent=1');
 }

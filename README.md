@@ -25,6 +25,15 @@ Tables are created on first start. Data does not move automatically from `.data/
 - No email service is connected. A reset request prints a link in the server terminal; send it to the person.
   Set `SITE_URL` so the link has the right address.
 
+## Deploy on Render
+`render.yaml` describes the web service and its PostgreSQL database.
+1. In the Render dashboard choose **New > Blueprint** and pick this repository.
+2. Enter `ADMIN_EMAIL` when asked, then apply.
+3. Open the site and register that email straight away.
+
+Render's free database expires 30 days after it is created and has no backups. Upgrade it before real people rely on it.
+Password reset links are printed in the web service's logs.
+
 ## Before putting it on the internet
 - Use a hosted PostgreSQL database and HTTPS, and set `SECURE_COOKIES=1`.
 - Connect an email service for verification and password resets.

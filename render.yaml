@@ -1,0 +1,31 @@
+# Render Blueprint: the web app and its database. https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: swimverse
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: "26.15.1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: swimverse-db
+          property: connectionString
+      - key: SECURE_COOKIES
+        value: "1"
+      # Asked for in the dashboard, so the address stays out of this public repository.
+      - key: ADMIN_EMAIL
+        sync: false
+
+databases:
+  - name: swimverse-db
+    # Free databases expire 30 days after creation. Choose a paid plan to keep the data.
+    plan: free
+    region: singapore
+    postgresMajorVersion: "18"
+    # No access from the public internet; the web app connects privately.
+    ipAllowList: []

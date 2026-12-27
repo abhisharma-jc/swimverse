@@ -10,6 +10,8 @@ async function connect(): Promise<DB> {
     pg.types.setTypeParser(1700, Number);
     pg.types.setTypeParser(20, Number);
     const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+    // Without this, a database restart that drops an idle connection would crash the server.
+    pool.on('error', (e) => console.error('Database connection lost:', e.message));
     await pool.query(SCHEMA);
     return {
       q: async (s, p) => (await pool.query(s, p as any[])).rows,
