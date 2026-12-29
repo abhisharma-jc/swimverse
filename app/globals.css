@@ -86,6 +86,9 @@ progress{width:100%;height:8px;accent-color:var(--aqua)}
 .thread{display:flex;flex-direction:column;gap:8px}.msg{align-self:flex-start;background:var(--soft);border-radius:12px;padding:8px 12px;max-width:80%;overflow-wrap:anywhere}.msg.mine{align-self:flex-end;background:#0a1f33;color:#fff}.msg.mine a{color:#8fd8d1}.msg p{margin:0}.msg small{display:block;opacity:.65;font-size:10px}
 blockquote{margin:8px 0;padding:8px 12px;background:var(--soft);border-radius:8px}
 .danger-zone{border-color:var(--red)}
+.stars{display:flex;gap:4px;border:0;padding:0}.stars legend{padding:0;margin-bottom:6px}.stars label{position:relative;color:var(--line);cursor:pointer}.stars input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.stars .icon{width:38px;height:38px;stroke:var(--muted);stroke-width:1.2}.stars label:has(input:checked) .icon,.stars label:has(~label input:checked) .icon{fill:#f2b01e;stroke:#f2b01e}
+.stars label:hover .icon,.stars label:has(~label:hover) .icon{stroke:#f2b01e}.stars label:has(:focus-visible){outline:2px solid var(--aqua);outline-offset:2px;border-radius:6px}
 
 .narrow{max-width:420px;margin:0 auto;padding:48px 16px}.narrow.wide{max-width:760px}
 .landing{padding:0;background:#0a1f33;color:#fff;min-height:100vh}.landing>header,.landing>section,.landing>footer{max-width:1080px;margin:auto;padding:22px 24px}

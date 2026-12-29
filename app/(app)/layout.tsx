@@ -13,7 +13,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const items: [string, string, string, number?][] = [
     ['/home', 'home', 'Home'], ['/explore', 'search', 'Explore'], ['/performance', 'chart', 'Performance'], ['/activities', 'waves', 'Activities'],
     ['/bests', 'star', 'Personal bests'], ['/challenges', 'target', 'Challenges'], ['/clubs', 'people', 'Communities'], ['/messages', 'mail', 'Messages', n.msgs],
-    ['/notifications', 'bell', 'Notifications', n.notes], [`/u/${me.username}`, 'user', 'My profile'], ['/settings', 'sliders', 'Settings'],
+    ['/notifications', 'bell', 'Notifications', n.notes], [`/u/${me.username}`, 'user', 'My profile'], ['/review', 'review', 'Review'], ['/settings', 'sliders', 'Settings'],
     ...(isAdmin(me) ? ([['/admin', 'flag', 'Moderation']] as [string, string, string][]) : []),
   ];
   return (

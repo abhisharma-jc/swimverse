@@ -10,6 +10,7 @@ const PATHS: Record<string, string> = {
   mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
   bell: 'M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4',
   user: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 20c0-4 3.5-6 8-6s8 2 8 6',
+  review: 'M4 5h16v11h-9l-5 4v-4H4zM8 9h8M8 12h5',
   sliders: 'M4 7h8M16 7h4M4 17h4M12 17h8M16 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM12 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
   flag: 'M5 21V4h13l-3 4 3 4H5',
   plus: 'M12 5v14M5 12h14',
