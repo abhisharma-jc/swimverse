@@ -46,9 +46,11 @@ create table if not exists notifications(id serial primary key, user_id int not 
   type text not null, text text not null, link text not null, created_at timestamptz not null default now(), read_at timestamptz);
 create table if not exists reports(id serial primary key, reporter_id int references users on delete set null, target_type text not null, target_id int not null,
   reason text not null, resolved boolean not null default false, created_at timestamptz not null default now());
--- What people think of the app itself. One per person; read by the site owner only.
+-- What people think of the app itself. One per person, shown to every signed-in user.
 create table if not exists reviews(id serial primary key, user_id int not null unique references users on delete cascade,
   rating int not null check(rating between 1 and 5), body text not null default '', created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+-- Reviews saved before they were shown to everyone stay hidden until their author saves again.
+alter table reviews add column if not exists shared boolean not null default false;
 create index if not exists posts_user on posts(user_id, created_at desc);
 create index if not exists act_user on activities(user_id, swam_on desc);
 create index if not exists msg_pair on messages(recipient_id, sender_id);
